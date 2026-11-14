@@ -1,0 +1,114 @@
+/*
+ * Design tokens: the single source of truth for colour, type, spacing, shape and motion.
+ * Palette: "Studio Grey and Neon". Mostly duotone (bone and soft black) with one neon
+ * highlight. The highlight is only ever a fill behind dark ink on light surfaces; it may be
+ * used as text on dark surfaces.
+ */
+:root {
+  /* raw palette */
+  --bone: #ecece8;
+  --bone-2: #dededa;
+  --charcoal: #1b1c1d;
+  --charcoal-2: #252628;
+  --night: #191a1b;
+  --grey-on-bone: #5a5c5e;
+  --grey-on-night: #a4a6a8;
+  --neon: #b4ff39;
+  --green-on-bone: #3c5c0a;
+  --green-on-night: #d2ff8a;
+
+  /* semantic colours (light theme) */
+  --bg: var(--bone);
+  --surface: var(--bone-2);
+  --text: var(--charcoal);
+  --muted: var(--grey-on-bone);
+  --link: var(--green-on-bone);
+  --hi: var(--neon);
+  --ink-on-hi: var(--charcoal);
+  --data: var(--charcoal); /* chart cells: ink on light surfaces, neon on dark */
+
+  /* type families */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --font-accent: 'Gloock', Georgia, 'Times New Roman', serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, Consolas, monospace;
+
+  /* type scale */
+  --fs-label: 0.6875rem; /* 11px mono labels */
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-2xl: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --fs-hero: clamp(2.75rem, 1rem + 8.6vw, 7.5rem);
+  --lh-tight: 0.95;
+  --lh-snug: 1.15;
+  --lh-body: 1.6;
+  --track-display: -0.055em;
+  --track-heading: -0.04em;
+  --track-accent: -0.03em;
+
+  /* spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --page-x: clamp(1rem, 4vw, 3rem);
+  --section-y: clamp(3.5rem, 7vw, 6.5rem);
+  --max-w: 76rem;
+  --measure: 62ch;
+  --nav-h: 4rem;
+
+  /* shape: square frames and images, pill-shaped controls */
+  --radius-frame: 0;
+  --radius-chip: 4px;
+  --radius-pill: 999px;
+  --select-w: 2px; /* selection outline, the only stroke on the site */
+
+  /* shadows: one, for the floating mobile menu */
+  --shadow-pop: 0 18px 40px rgb(0 0 0 / 0.18);
+
+  /* motion: hover feedback and the hero highlight only */
+  --dur-fast: 120ms;
+  --dur-sweep: 700ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+[data-theme='dark'] {
+  --data: var(--neon);
+  --bg: var(--night);
+  --surface: var(--charcoal-2);
+  --text: var(--bone);
+  --muted: var(--grey-on-night);
+  --link: var(--green-on-night);
+}
+
+/* The one contrasting block on the page: soft black in the light theme, bone in the dark. */
+.inverse {
+  --data: var(--neon);
+  --bg: var(--charcoal);
+  --surface: #2a2b2d;
+  --text: var(--bone);
+  --muted: var(--grey-on-night);
+  --link: var(--green-on-night);
+}
+[data-theme='dark'] .inverse {
+  --data: var(--charcoal);
+  --bg: var(--bone);
+  --surface: var(--bone-2);
+  --text: var(--charcoal);
+  --muted: var(--grey-on-bone);
+  --link: var(--green-on-bone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-sweep: 0ms;
+  }
+}

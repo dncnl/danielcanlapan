@@ -1,53 +1,87 @@
-# dncnl.dev — portfolio
+# Daniel Martin Canlapan: portfolio
 
-Hi, I'm Daniel Martin G. Canlapan — a fourth-year Computer Science student at Angeles
-University Foundation. This repo is my personal portfolio: a single scrolling page covering my
-work, skills, certifications, GitHub activity, about, and contact, with all content pulled from
-my résumé.
+My personal portfolio: a single scrolling page with my projects, skills, background and
+contact details, with content taken from my resume.
 
-I built and iterated on it over several real development passes rather than generating it in
-one shot: a hand-rolled scroll-driven reveal/animation layer (`motion.jsx`), a token-based
-design system (`tokens/`) driving color, spacing, type and motion across both themes, and a
-shared component library synced in from a separate design-system project (`_ds_bundle.js`).
-Features like the credentials section and the live GitHub activity feed landed as their own
-separate changes, not part of an initial pass — see `UI_KIT_NOTES.md` for the build decisions
-and tradeoffs behind it.
-
+Live at [danielcanlapan.vercel.app](https://danielcanlapan.vercel.app).
 
 ## Stack
 
-No build step. Plain HTML + React 18 loaded from a CDN, with JSX transpiled in-browser via
-Babel Standalone (see `index.html`). Each page section is a single `.jsx` file, content lives
-in `data.js`, shared UI primitives (`Button`, `Card`, `ProjectCard`, `Tag`, …) come from the
-generated `_ds_bundle.js`, and design tokens (color, spacing, type, motion, shadows, borders)
-live in `tokens/`.
+- **Vite + React + TypeScript**, pre-rendered to static HTML at build time and hydrated in the
+  browser.
+- **Plain CSS** driven by one token file (`src/styles/tokens.css`).
+- **Remotion** (`@remotion/player`) for the hover previews on pinned projects, loaded on demand.
+- **Vitest** for the project-list logic, **ESLint** for linting.
+- Hosted on **Vercel**.
 
-## Run locally
-
-Static site — any local web server works, e.g.:
+## Run it
 
 ```
-npx serve .
+npm install
+npm run dev        # local development server
+npm run build      # fetch repos, type-check, build, pre-render into dist/
+npm run preview    # serve the production build
+npm test           # unit tests
+npm run lint
 ```
-
-then open the printed localhost URL. (Opening `index.html` directly via `file://` mostly
-works too, but relative asset lookups behave better served over http.)
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `index.html` | Entry point — CDN script tags, section load order, scroll-spy wiring |
-| `data.js` | All CV-derived content: skills, competencies, projects, certifications |
-| `_ds_bundle.js` | Generated shared component library (buttons, cards, icons, tags, …) |
-| `tokens/` | CSS custom properties — color, spacing, typography, motion, shadows, borders |
-| `motion.jsx` | Scroll/animation helpers layered on top of the base reveal pattern |
-| `hero.jsx`, `work.jsx`, `skills.jsx`, `certifications.jsx`, `github.jsx`, `about.jsx`, `contact.jsx`, `footer.jsx`, `nav.jsx` | One file per page section |
-| `assets/` | Résumé PDF, portrait, and certification badge images |
+| `index.html` | Page shell, meta tags, and the script that applies the saved theme before first paint |
+| `src/styles/tokens.css` | Design tokens: colour (both themes), type, spacing, shape, motion |
+| `src/styles/site.css` | All component styles, written against the tokens |
+| `src/components/` | One file per section: `Nav`, `Hero`, `Projects`, `Skills`, `About`, `Contact` |
+| `src/data/site.ts` | Name, links, skills and certifications |
+| `src/data/projects.ts` | Hand-written project entries |
+| `src/data/projects.config.ts` | Pinned order, auto-listing cutoff and exclusions |
+| `src/data/auto-repos.json` | Snapshot of my public repos, refreshed on every build |
+| `src/lib/projects.ts` | Pure ordering and filtering functions (unit tested) |
+| `scripts/fetch-repos.mjs` | Build step that refreshes `auto-repos.json` from the GitHub API |
+| `scripts/prerender.mjs` | Build step that writes the rendered HTML into `dist/index.html` |
+| `remotion/` | Preview compositions, with their own [README](remotion/README.md) |
+| `public/` | Resume PDF, favicons, portrait, badges and project images |
 
-See `UI_KIT_NOTES.md` for the fuller set of build/design decisions behind the site.
+## Editing the project list
 
-## Featured project
+Everything is controlled from `src/data/projects.config.ts`:
 
-The current case study is **[Kalinga](https://github.com/dncnl/kalinga)** — an AI care
-companion for migrant caregivers, built for the Presidential Hackathon's international track.
+- **`pinned`**: repo names shown first, in exactly this order. Reorder by editing the array.
+  Every other hand-written project follows in the order it appears in `projects.ts`.
+- **`AUTO_REPO_CUTOFF`**: public repos created on or after this date are listed automatically
+  after the hand-written projects, newest first.
+- **`excludeRepos`**: repo names that should never be listed automatically.
+- **`NEW_BADGE_DAYS`**: how long an auto-listed repo keeps its "New" badge.
+
+Auto-listing always skips forks, archived and private repos, the profile README repo, and any
+repo that already has a hand-written entry.
+
+To give an auto-listed repo a proper write-up and cover image, add an entry for it in
+`src/data/projects.ts`; it then stops being auto-listed.
+
+## How new repos reach the site
+
+The repo list is fetched **at build time**, not in the visitor's browser. The site is static,
+so this keeps the page fast, avoids GitHub's 60-requests-per-hour limit for visitors, and keeps
+any token on the build server.
+
+- `npm run build` runs `scripts/fetch-repos.mjs` first. If GitHub is unreachable or rate-limits
+  the request, the script keeps the committed snapshot and the build carries on.
+- `.github/workflows/daily-rebuild.yml` triggers a Vercel deploy once a day so new repos appear
+  and "New" badges expire without a push. It needs one repository secret,
+  `VERCEL_DEPLOY_HOOK_URL` (create a Deploy Hook in the Vercel project settings).
+- Optional: set `GITHUB_TOKEN` in the Vercel project's environment variables to raise the rate
+  limit. It is only read by the build script.
+
+## Design notes
+
+- **Palette**: mostly duotone, bone white and soft black, with one neon green highlight. On
+  light surfaces the neon is only a fill behind dark text; a deep green handles text links.
+- **Type**: Bricolage Grotesque for headings, Gloock for accent words, Hanken Grotesk for body
+  text and Martian Mono for small labels. All self-hosted through Fontsource.
+- **Signature**: design-tool touches. A phrase in the headline is highlighted like selected
+  text beside a blinking caret, and hovering a project "selects" its frame.
+- **Shape**: square frames and images, pill-shaped buttons. No divider lines or card borders.
+- **Motion**: only the headline highlight, hover feedback and the project previews. Everything
+  is switched off for visitors who ask their device to reduce motion.
