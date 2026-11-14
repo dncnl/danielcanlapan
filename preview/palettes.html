@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint 2: palettes</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#e9e9e6;color:#161616;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  .page{max-width:1280px;margin:0 auto;padding:32px 16px 64px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 8px}
+  .lede{max-width:70ch;margin:0 0 32px;color:#444}
+  .palette{background:#fff;border-radius:20px;padding:24px;margin-bottom:32px}
+  .palette h2{font-family:Georgia,serif;font-size:26px;letter-spacing:-.02em;margin:0}
+  .palette .id{display:inline-block;background:#161616;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;margin-right:10px;vertical-align:middle}
+  .mood{margin:6px 0 20px;color:#444;max-width:75ch}
+  .modes{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:900px){.modes{grid-template-columns:1fr 1fr}}
+  .mode-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:8px}
+
+  /* miniature hero mock-up */
+  .mock{border-radius:14px;overflow:hidden;padding:0 20px;position:relative}
+  .mock-nav{display:flex;align-items:center;gap:14px;height:48px;font-size:12px}
+  .mock-nav .name{font-family:Georgia,serif;font-weight:700;font-size:13px;margin-right:auto}
+  .mock-nav .cta{border-radius:999px;padding:5px 12px;font-weight:600}
+  .mock-hero{text-align:center;padding:26px 0 0}
+  .mock-hero h3{font-family:Georgia,serif;font-weight:700;font-size:clamp(24px,3.2vw,36px);line-height:1.02;letter-spacing:-.035em;margin:0 auto;max-width:14ch}
+  .mock-hero p{font-size:13px;margin:12px auto 0;max-width:40ch}
+  .mock-btns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .mock-btns span{border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600}
+  .strip{display:flex;gap:10px;justify-content:center;margin-top:22px;height:84px;overflow:hidden;
+         -webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+  .strip div{flex:1 1 0;max-width:150px;border-radius:10px 10px 0 0;padding:10px}
+  .strip i{display:block;height:6px;border-radius:3px;margin-bottom:6px}
+  .mock-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;margin:0 0 20px;font-size:12px}
+  .mock-row b{font-family:Georgia,serif;font-size:14px}
+  .mock-row .tag{margin-left:auto;border-radius:999px;padding:2px 10px;font-weight:600;font-size:11px}
+
+  .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  @media(min-width:520px){.swatches{grid-template-columns:repeat(6,1fr)}}
+  .sw{border-radius:10px;overflow:hidden;background:#f3f3f1;font-size:11px}
+  .sw .chip{height:52px}
+  .sw .meta{padding:6px 8px}
+  .sw .meta b{display:block;font-size:11px}
+  .sw code{font-family:ui-monospace,Consolas,monospace;font-size:11px}
+
+  table{border-collapse:collapse;width:100%;margin-top:12px;font-size:12.5px}
+  th,td{text-align:left;padding:5px 8px}
+  thead th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#555}
+  tbody tr:nth-child(odd){background:#f3f3f1}
+  td.num{font-variant-numeric:tabular-nums;font-weight:600}
+  .ok{color:#17602a;font-weight:700}.bad{color:#a11616;font-weight:700}
+  .sample{display:inline-block;border-radius:4px;padding:1px 8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Checkpoint 2: duotone palettes</h1>
+  <p class="lede">Round two, after your reference: mostly duotone. A bone white, a soft black that is
+  dark but not pure black, and one lime or neon highlight used sparingly. On the light theme the
+  highlight is only ever a fill behind dark text (buttons, badges, a marker stroke), because lime
+  text on bone is unreadable; a deep green handles text links. On the dark theme the highlight
+  can also be text. Stand-in serif and placeholder wording; ratios are computed live. AA needs 4.5:1.</p>
+  <div id="out"></div>
+</div>
+<script>
+const ROLES = ['Background','Surface','Text','Muted text','Highlight (fills)','Accent for text links'];
+const PALETTES = [
+  { id:'E', name:'Bone and Lime',
+    mood:'Warm bone and a soft charcoal, with one sharp lime used like a highlighter pen. The most balanced of the four: clearly duotone, and the lime only appears on the things you want clicked or noticed.',
+    light:['#EDEAE2','#E0DCD2','#1C1C1A','#5C5A54','#C6F432','#465800'],
+    dark: ['#1A1A18','#272724','#EDEAE2','#A5A29A','#C6F432','#DDF77A'] },
+  { id:'F', name:'Studio Grey and Neon',
+    mood:'Closest to your screenshot: a cooler, greyer bone like a photo studio backdrop, with a brighter neon green. Feels crisp and contemporary; the neon is louder, so it is used most sparingly here.',
+    light:['#ECECE8','#DEDEDA','#1B1C1D','#5A5C5E','#B4FF39','#3C5C0A'],
+    dark: ['#191A1B','#252628','#ECECE8','#A4A6A8','#B4FF39','#D2FF8A'] },
+  { id:'G', name:'Bone and Soft Chartreuse',
+    mood:'The quietest option: a creamier bone and a muted, yellow-leaning chartreuse. The highlight is felt more than seen. Best if you want the site to stay almost purely black and white.',
+    light:['#F0EDE4','#E4E0D5','#20201D','#605D55','#D6E85A','#55651A'],
+    dark: ['#1D1D1A','#2A2A26','#F0EDE4','#A8A59C','#D6E85A','#E4F08E'] },
+  { id:'H', name:'Bone and Signal Green',
+    mood:'Same bone and charcoal, but the highlight is a true neon green rather than lime. Reads a little more technical, like a status light, and less sporty.',
+    light:['#EDEAE2','#E0DCD2','#1C1C1A','#5C5A54','#4DFF88','#0C6332'],
+    dark: ['#1A1A18','#272724','#EDEAE2','#A5A29A','#4DFF88','#9CFFBF'] },
+];
+const INK = (p) => p.light[2]; // labels on the highlight are always the dark ink
+
+const lum = (h) => {
+  const c = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255)
+                   .map(v => v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4));
+  return .2126*c[0] + .7152*c[1] + .0722*c[2];
+};
+const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+
+function mock(c,ink){
+  const [bg,sf,tx,mu,a1,a2] = c;
+  return `
+  <div class="mock" style="background:${bg};color:${tx}">
+    <div class="mock-nav">
+      <span class="name">Daniel Martin Canlapan</span>
+      <span style="color:${mu}">Projects</span><span style="color:${mu}">Skills</span><span style="color:${mu}">About</span>
+      <span class="cta" style="background:${a1};color:${ink}">Contact</span>
+    </div>
+    <div class="mock-hero">
+      <h3>Software that solves the <span style="background:${a1};color:${ink};padding:0 .12em;border-radius:.12em">real problem.</span></h3>
+      <p style="color:${mu}">I'm Daniel, a computer science student who plans, designs and builds web apps, interfaces and models.</p>
+      <div class="mock-btns">
+        <span style="background:${tx};color:${bg}">See projects</span>
+        <span style="background:${sf};color:${tx}">Resume</span>
+      </div>
+      <div class="strip">
+        ${[tx,a1,tx,mu].map((k,i)=>`<div style="background:${sf}"><i style="background:${k};width:${[55,70,45,60][i]}%"></i><i style="background:${mu};opacity:.35;width:90%"></i><i style="background:${mu};opacity:.35;width:70%"></i></div>`).join('')}
+      </div>
+    </div>
+    <div class="mock-row" style="background:${sf}">
+      <b>Handoff</b><span style="color:${mu}">A 3D, hand-led portfolio experience</span><span style="color:${a2};font-weight:600;text-decoration:underline">View</span>
+      <span class="tag" style="background:${a1};color:${ink}">New</span>
+    </div>
+  </div>`;
+}
+
+function swatches(c){
+  return `<div class="swatches">${c.map((hex,i)=>`
+    <div class="sw"><div class="chip" style="background:${hex}"></div>
+    <div class="meta"><b>${ROLES[i]}</b><code>${hex}</code></div></div>`).join('')}</div>`;
+}
+
+function table(c,ink,isDark){
+  const [bg,sf,tx,mu,a1,a2] = c;
+  const pairs = [
+    ['Text on background',tx,bg],['Text on surface',tx,sf],
+    ['Muted text on background',mu,bg],['Muted text on surface',mu,sf],
+    ['Dark label on highlight (buttons, badges, marker)',ink,a1],
+    ['Text-link accent on background',a2,bg],['Text-link accent on surface',a2,sf],
+    ['Button label on dark button',bg,tx],
+  ];
+  if (isDark) pairs.push(['Highlight as text on background',a1,bg],['Highlight as text on surface',a1,sf]);
+  const rows = pairs.map(([label,fg,back])=>{ const r = ratio(fg,back);
+      return `<tr><td>${label}</td><td><span class="sample" style="color:${fg};background:${back}">Aa</span></td>
+      <td class="num">${r.toFixed(2)}:1</td><td class="${r>=4.5?'ok':'bad'}">${r>=4.5?'Pass':'Fail'}</td></tr>`; }).join('');
+  const note = isDark ? '' : `<tr><td>Highlight on background</td><td><span class="sample" style="color:${a1};background:${bg}">Aa</span></td>
+      <td class="num">${ratio(a1,bg).toFixed(2)}:1</td><td>Fill only, never text</td></tr>`;
+  return `<table><thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>AA text</th></tr></thead><tbody>${rows}${note}</tbody></table>`;
+}
+
+document.getElementById('out').innerHTML = PALETTES.map(p => `
+  <section class="palette">
+    <h2><span class="id">${p.id}</span>${p.name}</h2>
+    <p class="mood">${p.mood}</p>
+    <div class="modes">
+      ${[['Light (default)',p.light,false],['Dark',p.dark,true]].map(([label,c,d])=>`
+        <div><div class="mode-label">${label}</div>${mock(c,INK(p))}${swatches(c)}${table(c,INK(p),d)}</div>`).join('')}
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>
