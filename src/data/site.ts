@@ -52,6 +52,12 @@ export const TOOL_GROUPS = [
 
 export const CREDENTIALS = [
   {
+    title: 'Microsoft Certified: Azure Data Fundamentals (DP-900)',
+    issuer: 'Microsoft',
+    badge: '/assets/credentials/microsoft-azure-data-fundamentals.svg',
+    href: 'https://learn.microsoft.com/en-us/users/danielcanlapan-5189/credentials/fb93d000d4abccd2',
+  },
+  {
     title: 'Introduction to Data Science',
     issuer: 'Cisco',
     badge: '/assets/credentials/cisco-intro-to-data-science.webp',

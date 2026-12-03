@@ -1,16 +1,39 @@
 import { CREDENTIALS, SITE } from '../data/site';
+import type { PointerEvent } from 'react';
 import { Icon } from './Icon';
+
+/** Track the pointer inside the portrait so the colour layer can bloom around it. */
+function trackPointer(e: PointerEvent<HTMLDivElement>) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--x', `${e.clientX - r.left}px`);
+  el.style.setProperty('--y', `${e.clientY - r.top}px`);
+}
+
+/**
+ * Round monochrome portrait. On hover a colour copy shows through a soft radial mask centred on
+ * the pointer, so colour fades in gradually around the cursor.
+ */
+function Portrait() {
+  return (
+    <div className="about-portrait" onPointerMove={trackPointer} onPointerEnter={trackPointer}>
+      <img src="/assets/portrait.webp" alt="Portrait of Daniel Martin Canlapan" width={480} height={480} loading="lazy" decoding="async" />
+      <img className="portrait-color" src="/assets/portrait.webp" alt="" aria-hidden="true" width={480} height={480} loading="lazy" decoding="async" />
+    </div>
+  );
+}
 
 export function About() {
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <div className="wrap">
+        <p className="label section-index">03 / Profile</p>
         <h2 id="about-title" className="section-title">
           About <span className="accent">me</span>
         </h2>
         <div className="about-grid">
           <div className="about-copy">
-            <img className="about-portrait" src="/assets/portrait.webp" alt="Portrait of Daniel Martin Canlapan" width={480} height={480} loading="lazy" decoding="async" />
+            <Portrait />
             <p>
               I build software across the stack: web applications, machine learning models and the interfaces people actually use,
               backed by documentation that keeps it all legible.
