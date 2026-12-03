@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SITE, SKILL_GROUPS, TOOL_GROUPS } from '../data/site';
 import { GITHUB_USER } from '../data/projects.config';
+import { BrandMark } from './Brand';
 
 interface Day {
   date: string;
@@ -69,10 +70,53 @@ function Activity() {
   );
 }
 
+/** One row of the marquee. The track holds the list twice so the loop has no seam. */
+function MarqueeRow({ items, reverse }: { items: string[]; reverse?: boolean }) {
+  const run = (copy: number) =>
+    items.map((item) => (
+      <li key={`${copy}-${item}`} className={copy ? 'marquee-item marquee-dup' : 'marquee-item'}>
+        <BrandMark name={item} />
+        {item}
+      </li>
+    ));
+  return (
+    <div className={`marquee${reverse ? ' marquee-reverse' : ''}`}>
+      <ul className="marquee-track">
+        {run(0)}
+        {run(1)}
+      </ul>
+    </div>
+  );
+}
+
+/** Every tool, scrolling past in two rows. Screen readers get the grouped lists instead. */
+function ToolMarquee() {
+  const [first, ...rest] = TOOL_GROUPS;
+  return (
+    <div className="tools">
+      {TOOL_GROUPS.map((g) => (
+        <div key={g.title} className="sr-only">
+          <h3>{g.title}</h3>
+          <ul>
+            {g.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div aria-hidden="true">
+        <MarqueeRow items={[...first.items, ...rest[0].items]} />
+        <MarqueeRow items={rest.slice(1).flatMap((g) => g.items)} reverse />
+      </div>
+    </div>
+  );
+}
+
 export function Skills() {
   return (
     <section id="skills" className="section inverse" aria-labelledby="skills-title">
       <div className="wrap">
+        <p className="label section-index">02 / Capabilities</p>
         <h2 id="skills-title" className="section-title">
           What I can <span className="accent">do for you</span>
         </h2>
@@ -84,20 +128,9 @@ export function Skills() {
             </li>
           ))}
         </ul>
-        <div className="tools">
-          {TOOL_GROUPS.map((g) => (
-            <div key={g.title}>
-              <h3 className="label">{g.title}</h3>
-              <ul className="chips">
-                {g.items.map((item) => (
-                  <li key={item} className="chip">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      </div>
+      <ToolMarquee />
+      <div className="wrap">
         <Activity />
       </div>
     </section>
