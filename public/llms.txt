@@ -1,0 +1,10 @@
+# Daniel Martin Canlapan
+
+> Portfolio of Daniel Martin Canlapan, a fourth-year computer science student in the Philippines who plans, designs and builds web apps, payment flows and interfaces.
+
+## Links
+
+- [Portfolio](https://danielcanlapan.vercel.app/): projects, skills, background and contact details
+- [Resume (PDF)](https://danielcanlapan.vercel.app/assets/Daniel_Canlapan_Resume.pdf)
+- [GitHub](https://github.com/dncnl)
+- [LinkedIn](https://www.linkedin.com/in/daniel-martin-canlapan-1b2760380)

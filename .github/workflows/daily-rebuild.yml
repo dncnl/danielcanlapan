@@ -1,0 +1,27 @@
+# Rebuilds the site once a day so newly published GitHub repos appear in the project list
+# and "New" badges expire on time. Pushes already deploy through Vercel's Git integration.
+#
+# Setup: in Vercel, create a Deploy Hook for the production branch, then save its URL as the
+# repository secret VERCEL_DEPLOY_HOOK_URL.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 22 * * *' # 06:00 Philippine time
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL is not set; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK_URL" > /dev/null
