@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { NAV_SECTIONS, SITE } from '../data/site';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
+
+/** A familiar Material symbol beside each section label. */
+const SECTION_ICONS: Record<(typeof NAV_SECTIONS)[number]['id'], IconName> = {
+  projects: 'work',
+  skills: 'code',
+  about: 'person',
+  contact: 'mail',
+};
 
 type Theme = 'light' | 'dark';
 const THEME_KEY = 'dncnl-theme';
@@ -76,6 +84,7 @@ export function Nav() {
         <nav className="nav-links" aria-label="Sections">
           {NAV_SECTIONS.map((s) => (
             <a key={s.id} className="nav-link" href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>
+              <Icon name={SECTION_ICONS[s.id]} />
               {s.label}
             </a>
           ))}
@@ -84,10 +93,12 @@ export function Nav() {
           <button className="icon-btn nav-theme" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
-          <a className="btn btn-sm btn-solid" href={SITE.resume} download>
+          <a className="btn btn-sm btn-quiet nav-resume" href={SITE.resume} download>
+            <Icon name="download" />
             Resume
           </a>
-          <a className="btn btn-sm btn-hi nav-contact" href="#contact">
+          <a className="btn btn-sm btn-solid nav-contact" href="#contact">
+            <Icon name="mail" />
             Contact
           </a>
           <button className="icon-btn nav-menu" type="button" aria-label="Menu" aria-expanded={open} aria-controls="nav-panel" onClick={() => setOpen((o) => !o)}>
@@ -98,13 +109,19 @@ export function Nav() {
           <nav id="nav-panel" className="nav-panel" aria-label="Sections">
             {NAV_SECTIONS.map((s) => (
               <a key={s.id} className="nav-link" href={`#${s.id}`} onClick={() => setOpen(false)}>
+                <Icon name={SECTION_ICONS[s.id]} />
                 {s.label}
               </a>
             ))}
             <button className="nav-link nav-panel-theme" type="button" onClick={toggleTheme}>
               <Icon name={theme === 'dark' ? 'sun' : 'moon'} /> {theme === 'dark' ? 'Light theme' : 'Dark theme'}
             </button>
-            <a className="btn btn-hi" href={`mailto:${SITE.email}`}>
+            <a className="btn btn-quiet" href={SITE.resume} download>
+              <Icon name="download" />
+              Resume
+            </a>
+            <a className="btn btn-solid nav-panel-email" href={`mailto:${SITE.email}`}>
+              <Icon name="mail" />
               Email me
             </a>
           </nav>
