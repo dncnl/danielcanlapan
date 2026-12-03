@@ -1,9 +1,11 @@
 import { About } from './components/About';
-import { Contact, Footer } from './components/Contact';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { Projects, type AutoRepoItem } from './components/Projects';
 import { Skills } from './components/Skills';
+import { useScrollReveal } from './lib/useScrollReveal';
 import autoRepoData from './data/auto-repos.json';
 import { PROJECTS } from './data/projects';
 import { AUTO_REPO_CUTOFF, excludeRepos, GITHUB_USER, NEW_BADGE_DAYS, pinned } from './data/projects.config';
@@ -21,6 +23,7 @@ const autoRepos: AutoRepoItem[] = filterAutoRepos(autoRepoData.repos as GitHubRe
 }).map((repo, i) => ({ repo, isNew: i === 0 || isNewRepo(repo.created_at, __BUILD_DATE__, NEW_BADGE_DAYS) }));
 
 export function App() {
+  useScrollReveal();
   return (
     <>
       <a className="skip-link" href="#projects">
