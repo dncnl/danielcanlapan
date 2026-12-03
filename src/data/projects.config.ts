@@ -18,7 +18,7 @@ export const pinned: string[] = [
 export const AUTO_REPO_CUTOFF = '2026-11-01';
 
 /** Repo names (case-insensitive) that must never be auto-listed. */
-export const excludeRepos: string[] = [];
+export const excludeRepos: string[] = ['sselect-lifelonglearning'];
 
 /** Auto-listed repos younger than this many days get a "New" badge. */
 export const NEW_BADGE_DAYS = 30;
