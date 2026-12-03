@@ -4,6 +4,7 @@ import { SITE } from '../data/site';
 import { prettifyRepoName, type GitHubRepo } from '../lib/projects';
 import { PREVIEWS, type PreviewProps } from '../../remotion/config';
 import { Icon } from './Icon';
+import { BrandMark, hasMark } from './Brand';
 
 const PreviewPlayer = lazy(() => import('./PreviewPlayer'));
 
@@ -94,6 +95,7 @@ function CuratedFrame({ project, index }: { project: Project; index: number }) {
       <ul className="chips" aria-label="Built with">
         {project.tags.map((t) => (
           <li key={t} className="chip">
+            {hasMark(t) && <BrandMark name={t} className="chip-mark" />}
             {t}
           </li>
         ))}
@@ -117,6 +119,7 @@ function AutoFrame({ repo, index, isNew }: { repo: GitHubRepo; index: number; is
         <ul className="chips" aria-label="Language and topics">
           {tags.map((t) => (
             <li key={t} className="chip">
+              {hasMark(t) && <BrandMark name={t} className="chip-mark" />}
               {t}
             </li>
           ))}
@@ -139,6 +142,7 @@ export function Projects({ projects, autoRepos }: { projects: Project[]; autoRep
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
       <div className="wrap">
+        <p className="label section-index">01 / Selected work</p>
         <h2 id="projects-title" className="section-title">
           Things I've <span className="accent">built</span>
         </h2>
