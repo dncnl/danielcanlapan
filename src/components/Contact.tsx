@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SITE } from '../data/site';
 import { Icon } from './Icon';
+import { BrandMark } from './Brand';
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -17,6 +18,7 @@ export function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="wrap">
+        <p className="label section-index">04 / Contact</p>
         <h2 id="contact-title" className="section-title">
           Got a problem <span className="accent">worth solving?</span>
         </h2>
@@ -28,16 +30,16 @@ export function Contact() {
           {SITE.email}
         </a>
         <div className="contact-actions">
-          <button className="btn btn-hi" type="button" onClick={copy}>
+          <button className="btn btn-solid" type="button" onClick={copy}>
             <Icon name={copied ? 'check' : 'copy'} /> {copied ? 'Copied' : 'Copy email'}
           </button>
           <a className="btn btn-quiet" href={SITE.github} target="_blank" rel="noreferrer">
-            GitHub<span className="sr-only"> (opens in a new tab)</span>
+            <BrandMark name="GitHub" className="icon" /> GitHub<span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a className="btn btn-quiet" href={SITE.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            <BrandMark name="LinkedIn" className="icon" /> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <a className="btn btn-solid" href={SITE.resume} download>
+          <a className="btn btn-quiet" href={SITE.resume} download>
             Resume <Icon name="download" />
           </a>
         </div>
@@ -46,15 +48,5 @@ export function Contact() {
         </span>
       </div>
     </section>
-  );
-}
-
-export function Footer() {
-  return (
-    <footer className="footer">
-      <div className="wrap">
-        <p>Designed and built by me in the Philippines, with React and Vite.</p>
-      </div>
-    </footer>
   );
 }
